@@ -108,11 +108,126 @@ http://<RUSTFS_SERVER_IP>:9001
 ```
 
 
+---
+---
+
+
+
+
+## MinIO Client (Optional):
+
+MinIO Client (`mc`) is an official command-line tool provided by MinIO for managing MinIO object storage services. `mc` can interact with MinIO, Amazon S3, and other S3-compatible object storage services, providing a simple and efficient way to manage data in object storage services. Since MinIO is S3-compatible, `mc` can also be used **to manage RustFS objects**.
+
+
+### Download `mc` tool:
+```
+curl -O https://dl.min.io/client/mc/release/linux-amd64/mc
+
+chmod +x mc
+```
+
+
+```
+./mc -v
+```
+
+
+_`mc alias` command to configure an alias:_
+```
+./mc alias set local http://192.168.10.190:9000 rustfsadmin rustfsadmin123
+./mc alias set rustfs http://192.168.10.190:9000 rustfsadmin rustfsadmin123
+```
+
+
+```
+./mc alias list
+```
+
+
+
+### Create Bucket:
+
+_To create a bucket: (`local` and `rustfs` are just alias names in the `mc`)_
+```
+./mc mb local/mybucket
+
+./mc mb rustfs/mybucket1
+```
+
+
+_To list all buckets under the current rustfs/local instance:_
+```
+./mc ls local
+
+[2025-12-21 06:20:07 UTC]     0B mybucket/
+[2025-12-21 06:20:12 UTC]     0B mybucket1/
+```
+
+
+```
+./mc ls rustfs
+
+[2025-12-21 06:20:07 UTC]     0B mybucket/
+[2025-12-21 06:20:12 UTC]     0B mybucket1/
+```
+
+
+
+### Upload File to Bucket: 
+
+```
+./mc cp <file_name> local/bucket_name
+
+./mc cp /home/idea/kong/httproute.yaml local/mybucket
+```
+
+
+
+### List objects in Bucket:
+
+_List objects again:_
+```
+./mc ls local/mybucket
+
+[2025-12-21 06:25:36 UTC]   763B STANDARD httproute.yaml
+```
+
+
+```
+./mc ls rustfs/mybucket1
+```
+
+
+
+### Delete File in Bucket:
+
+```
+./mc rm local/bucket_name/<file_name>
+
+./mc rm local/mybucket/httproute.yaml
+```
+
+
+
+
+### Delete Bucket: 
+
+_To delete a bucket:_
+```
+./mc rb local/mybucket
+
+./mc rb rustfs/mybucket1
+```
+
+
+
+
 
 ### Ref:
 - [RustFS](https://docs.rustfs.com/installation/linux/)
 - [RustFS single-node single-disk](https://docs.rustfs.com/installation/linux/single-node-single-disk.html)
 - [github.com | rustfs](https://github.com/rustfs/rustfs)
+- [MinIO Client (mc)](https://docs.rustfs.com/developer/mc.html)
 
 
 
